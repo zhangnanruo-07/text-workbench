@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>英文文本分析工作台 · English Text Analysis Workbench</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="logo">En</span>
+    <div>
+      <h1>英文文本分析工作台</h1>
+      <p class="sub">分词 · 词形还原 · 词频 · 情感分析 · 可读性 · 词云 · TF-IDF</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="btnSampleReview" class="ghost">示例：英文书评</button>
+    <button id="btnSampleNews" class="ghost">示例：英文新闻</button>
+    <button id="btnSampleZh" class="ghost">示例：中文</button>
+    <button id="btnClear" class="ghost">清空</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- 左栏：输入 -->
+  <section class="panel input-panel">
+    <div class="panel-head">
+      <h2><span class="step">1</span>输入文本</h2>
+      <span id="charHint" class="hint">0 字</span>
+    </div>
+
+    <textarea id="input" spellcheck="false"
+      placeholder="在此粘贴英文（或中文）文本，也可以点右上角「示例」快速载入，或从本地导入 .txt 文件……"></textarea>
+
+    <div class="input-actions">
+      <label class="file-btn">
+        导入 TXT
+        <input type="file" id="fileInput" accept=".txt,.md,.csv" hidden />
+      </label>
+      <button id="btnAnalyze" class="primary">开始分析</button>
+    </div>
+
+    <div class="options">
+      <label class="opt"><input type="checkbox" id="optStop" checked /> 过滤停用词</label>
+      <label class="opt"><input type="checkbox" id="optLemma" checked /> 词形还原</label>
+      <label class="opt">TopN <input type="number" id="optTopN" value="20" min="5" max="50" step="5" /></label>
+      <label class="opt">最短词长 <input type="number" id="optMinLen" value="2" min="1" max="4" /></label>
+    </div>
+
+    <p id="status" class="status">就绪：粘贴文本后点击「开始分析」，或在文本框内按 Ctrl + Enter。</p>
+
+    <div class="tips">
+      <h3>使用说明</h3>
+      <ol>
+        <li>直接双击 <code>index.html</code> 即可打开，无需安装任何软件、无需联网。</li>
+        <li>英文按单词切分，并可选择词形还原（reads / reading / read 合并为 read）。</li>
+        <li>统计结果包含平均词长与 Flesch 可读性指数，适合英语写作与语篇分析。</li>
+        <li>分析结果可导出为 CSV（词频表）或 JSON（全部指标）。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 右栏：结果 -->
+  <div class="results">
+
+    <section class="panel">
+      <div class="panel-head"><h2><span class="step">2</span>统计概览</h2></div>
+      <div class="stats" id="stats"></div>
+      <div class="sentiment" id="sentiment"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2><span class="step">3</span>高频词分布</h2>
+        <span class="hint" id="barHint"></span>
+      </div>
+      <div class="canvas-wrap"><canvas id="barChart"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2><span class="step">4</span>词云</h2>
+        <span class="hint" id="cloudHint"></span>
+      </div>
+      <div class="canvas-wrap"><canvas id="wordCloud"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2><span class="step">5</span>TF-IDF 关键词</h2>
+        <span class="hint" id="kwHint"></span>
+      </div>
+      <div id="kwGlobal" class="chips"></div>
+      <div id="kwDocs" class="doc-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2><span class="step">6</span>词频明细</h2>
+        <div class="export-row">
+          <button id="btnCsv" class="ghost" disabled>导出 CSV</button>
+          <button id="btnJson" class="ghost" disabled>导出 JSON</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="freqTable">
+          <thead>
+            <tr><th>排名</th><th>词语</th><th>频次</th><th>占比</th><th>分布</th></tr>
+          </thead>
+          <tbody><tr class="empty-row"><td colspan="5">暂无数据</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="app-footer">
+  《语言数据分析》课程项目 · 面向英语专业的英文文本分析工具 · 纯前端实现，数据全部在浏览器本地处理
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
